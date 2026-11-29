@@ -6,7 +6,8 @@ use SilverStripe\Core\ClassInfo;
 use SilverStripe\Core\Config\Configurable;
 use SilverStripe\Core\Extensible;
 use SilverStripe\Core\Injector\Injectable;
-use SilverStripe\ORM\SS_List;
+
+use SilverStripe\Model\List\SS_List;
 use Sunnysideup\HealthCheckProvider\Model\HealthCheckItemProvider;
 
 class HealthCheckItemRunner
