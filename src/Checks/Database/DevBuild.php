@@ -4,7 +4,16 @@ namespace Sunnysideup\HealthCheckProvider\Checks\Database;
 
 use Exception;
 
-use SilverStripe\ORM\DatabaseAdmin;
+
+/**
+  * ### @@@@ START REPLACEMENT @@@@ ###
+  * WHY: automated upgrade
+  * OLD: SilverStripe\ORM\DatabaseAdmin
+  * NEW: SilverStripe\Dev\DbBuild ...  (COMPLEX)
+  * EXP: Removed deprecated class SilverStripe\ORM\DatabaseAdmin - replaced with DbBuild. See: https://docs.silverstripe.org/en/6/changelogs/6.0.0/
+  * ### @@@@ STOP REPLACEMENT @@@@ ###
+  */
+use SilverStripe\Dev\DbBuild;
 use Sunnysideup\HealthCheckProvider\Checks\HealthCheckItemRunner;
 
 class DevBuild extends HealthCheckItemRunner
