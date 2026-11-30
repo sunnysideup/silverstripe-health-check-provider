@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\HealthCheckProvider\Checks\Response;
 
 use SilverStripe\ErrorPage\ErrorPage;

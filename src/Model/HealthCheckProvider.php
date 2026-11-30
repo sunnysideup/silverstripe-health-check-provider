@@ -16,15 +16,9 @@ use SilverStripe\Security\Security;
 
 class HealthCheckProvider extends DataObject
 {
-    /**
-     * @var string
-     */
-    private const VIEW_URL = 'https://check.silverstripe-webdevelopment.com/report/view/';
+    private const string VIEW_URL = 'https://check.silverstripe-webdevelopment.com/report/view/';
 
-    /**
-     * @var string
-     */
-    private const NOT_PROVIDED_PHRASE = 'not provided';
+    private const string NOT_PROVIDED_PHRASE = 'not provided';
 
     protected $cacheForData = [];
 
@@ -267,7 +261,7 @@ class HealthCheckProvider extends DataObject
                     ReadonlyField::create('ResponseCode'),
                     LiteralField::create(
                         'Output',
-                        '<h2>Data</h2><pre>' . json_encode(json_decode($this->Data), JSON_PRETTY_PRINT) . '</pre>'
+                        '<h2>Data</h2><pre>' . htmlspecialchars((string) json_encode(json_decode((string) $this->Data), JSON_PRETTY_PRINT), ENT_QUOTES, 'UTF-8') . '</pre>'
                     ),
                 ]
             );
@@ -297,6 +291,7 @@ class HealthCheckProvider extends DataObject
         if ($this->ResponseCode) {
             return self::VIEW_URL . $this->ResponseCode . '/';
         }
+        return null;
     }
 
     protected function hasAnswers(): bool
@@ -354,7 +349,7 @@ class HealthCheckProvider extends DataObject
             foreach ($list as $item) {
                 $shortName = $item->getCode();
                 if (in_array($item->ID, $includeIDList, false)) {
-                    $this->cacheForData[$shortName] = $item->findAnswer($this);
+                    $this->cacheForData[$shortName] = $item->findAnswer();
                 } else {
                     $this->cacheForData[$shortName] = SELF::NOT_PROVIDED_PHRASE;
                 }

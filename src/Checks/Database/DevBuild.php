@@ -17,8 +17,8 @@ class DevBuild extends HealthCheckItemRunner
     public function getCalculatedAnswer(): string
     {
         if ($this->Config()->get('include_dev_build')) {
-            $db = new DbBuild();
-            $output = new PolyOutput(PolyOutput::FORMAT_ANSI, PolyOutput::VERBOSITY_NORMAL, false, new BufferedOutput());
+            $db = DbBuild::create();
+            $output = PolyOutput::create(PolyOutput::FORMAT_ANSI, PolyOutput::VERBOSITY_NORMAL, false, new BufferedOutput());
             $start = microtime(true);
             $answer = '';
             try {

@@ -13,7 +13,7 @@ class WhatCronJobsAreRunning extends HealthCheckItemRunner
         foreach (explode("\n", $data) as $line) {
             $line = trim($line);
             if ($line) {
-                if (substr(trim($line), 0, 1) !== '#') {
+                if (!str_starts_with(trim($line), '#')) {
                     $newLines[] = $line;
                 }
             }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Sunnysideup\HealthCheckProvider\Checks\Security;
 
 use SilverStripe\Security\Group;

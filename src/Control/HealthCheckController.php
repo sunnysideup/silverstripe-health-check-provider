@@ -61,6 +61,7 @@ class HealthCheckController extends Controller
         $obj = HealthCheckProvider::create();
         $obj->EditorID = $this->editorID;
         $obj->SendNow = true;
+
         $id = $obj->write();
         sleep(2);
         HealthCheckProvider::get()->byID($id);
