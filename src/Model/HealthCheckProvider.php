@@ -16,15 +16,9 @@ use SilverStripe\Security\Security;
 
 class HealthCheckProvider extends DataObject
 {
-    /**
-     * @var string
-     */
-    private const VIEW_URL = 'https://check.silverstripe-webdevelopment.com/report/view/';
+    private const string VIEW_URL = 'https://check.silverstripe-webdevelopment.com/report/view/';
 
-    /**
-     * @var string
-     */
-    private const NOT_PROVIDED_PHRASE = 'not provided';
+    private const string NOT_PROVIDED_PHRASE = 'not provided';
 
     protected $cacheForData = [];
 
@@ -297,6 +291,7 @@ class HealthCheckProvider extends DataObject
         if ($this->ResponseCode) {
             return self::VIEW_URL . $this->ResponseCode . '/';
         }
+        return null;
     }
 
     protected function hasAnswers(): bool
@@ -354,7 +349,7 @@ class HealthCheckProvider extends DataObject
             foreach ($list as $item) {
                 $shortName = $item->getCode();
                 if (in_array($item->ID, $includeIDList, false)) {
-                    $this->cacheForData[$shortName] = $item->findAnswer($this);
+                    $this->cacheForData[$shortName] = $item->findAnswer();
                 } else {
                     $this->cacheForData[$shortName] = SELF::NOT_PROVIDED_PHRASE;
                 }

@@ -67,7 +67,7 @@ class WhatFiles extends HealthCheckItemRunner
             $size = filesize($path);
             $sizeSum += $size;
             if ($size > $this->Config()->get('min_size_in_bytes') || $this->invalidExtension($path)) {
-                if (strpos($path, $this->getAssetPath()) === 0) {
+                if (str_starts_with($path, $this->getAssetPath())) {
                     $shortPath = str_replace($this->getAssetPath(), '', $path);
                     $finalArray[(string) $shortPath] = $size;
                 } else {
@@ -117,7 +117,7 @@ class WhatFiles extends HealthCheckItemRunner
     {
         $listOfItemsToSearchFor = $this->Config()->get('excluded_files');
         foreach ($listOfItemsToSearchFor as $test) {
-            $pos = strpos($path, $test);
+            $pos = strpos($path, (string) $test);
             if ($pos !== false) {
                 if (substr($path, $pos) === $test) {
                     return true;
@@ -160,7 +160,7 @@ class WhatFiles extends HealthCheckItemRunner
     {
         $listOfItemsToSearchFor = $this->Config()->get('not_real_file_substrings');
         foreach ($listOfItemsToSearchFor as $test) {
-            if (strpos(DIRECTORY_SEPARATOR . $path, $test)) {
+            if (strpos(DIRECTORY_SEPARATOR . $path, (string) $test)) {
                 return false;
             }
         }

@@ -149,7 +149,7 @@ class HealthCheckItemProvider extends DataObject
         $ids = [0 => 0];
         foreach ($classes as $className) {
             $filter = ['RunnerClassName' => $className];
-            $obj = DataObject::get_one(HealthCheckItemProvider::class, $filter);
+            $obj = HealthCheckItemProvider::get()->setUseCache(true)->filter($filter)->first();
             if (! $obj) {
                 $obj = HealthCheckItemProvider::create($filter);
                 DB::alteration_message('Creating Health Check: ' . $obj->getTitle(), 'created');
