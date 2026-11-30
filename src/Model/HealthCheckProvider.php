@@ -261,7 +261,7 @@ class HealthCheckProvider extends DataObject
                     ReadonlyField::create('ResponseCode'),
                     LiteralField::create(
                         'Output',
-                        '<h2>Data</h2><pre>' . json_encode(json_decode($this->Data), JSON_PRETTY_PRINT) . '</pre>'
+                        '<h2>Data</h2><pre>' . htmlspecialchars((string) json_encode(json_decode((string) $this->Data), JSON_PRETTY_PRINT), ENT_QUOTES, 'UTF-8') . '</pre>'
                     ),
                 ]
             );
