@@ -25,12 +25,7 @@ class HealthCheckItemRunner
 
     public function IsInstalled(): bool
     {
-        foreach ($this->nameSpacesRequired() as $nameSpace) {
-            if (! $this->nameSpaceExists($nameSpace)) {
-                return false;
-            }
-        }
-        return true;
+        return array_all($this->nameSpacesRequired(), fn($nameSpace) => $this->nameSpaceExists($nameSpace));
     }
 
     public function IsEnabled(): bool
