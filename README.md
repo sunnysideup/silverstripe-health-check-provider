@@ -8,13 +8,14 @@
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/health-check-provider/d/monthly)](https://packagist.org/packages/sunnysideup/health-check-provider)
 
 
-## Documentation
+## TL;DR
 
-
-
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/sunnysideup/health-check-provider/classes.xhtml)
+### Outstanding issues (Silverstripe 6 review)
+- composer.json: only `silverstripe/framework` is required, but code also uses admin, cms, versioned, errorpage, asset-admin (minor).
+- composer.json `suggest`: sunnysideup/test-email, silverstripe/externallinks, bringyourownideas/* (maintenance, composer-update-checker, composer-security-checker) left in suggest; SS6 compatibility not confirmed. Optional features (minor).
+- src/Checks/Content/PageEditsInLastYear.php: raw `SiteTree_Versions` SQL, verify on SS6 (minor).
+- src/Checks/Database/DevBuild.php: `doBuild($output, false, false)` args unverified; disabled by default (minor).
+- src/Control/HealthCheckController.php: unauthenticated requests create HealthCheckProviderSecurity rows; table can be filled (minor).
 
 
 ## Requirements
